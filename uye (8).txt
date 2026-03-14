@@ -1,0 +1,115 @@
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class UyeSifremiUnuttum extends JFrame{
+	private JLabel KullanıcıAdıLbl;
+	private JLabel GuvenlikSorusuLbl;
+	private JTextField KullanıcıAdıText;
+	private JTextField GuvenlikCevapText;
+	private JPanel topPanel;
+	private JPanel bottomPanel;
+	private JButton GönderBtn;
+	private JButton GiriseGeriDönBtn;
+	private GridLayout frameGridLayout;
+	private GridLayout topPanelGridLayout;
+	private FlowLayout bottomPanelFlowLayout;
+	public UyeSifremiUnuttum(ÜyeGirişBölümü lp) {
+		Container cp = getContentPane();
+		frameGridLayout = new GridLayout(2, 1, 3, 3);
+		cp.setLayout(frameGridLayout);
+		
+		topPanel = new JPanel();
+		topPanelGridLayout = new GridLayout(2, 2, 3, 3);
+		topPanel.setLayout(topPanelGridLayout);
+		
+		KullanıcıAdıLbl = new JLabel("Kullanıcı Adı");
+		KullanıcıAdıLbl.setBackground(new Color(0, 64, 128));
+		KullanıcıAdıLbl.setFont(new Font("Tahoma", Font.PLAIN, 15));
+		topPanel.add(KullanıcıAdıLbl);
+		KullanıcıAdıText = new JTextField();
+		topPanel.add(KullanıcıAdıText);
+		
+		GuvenlikSorusuLbl = new JLabel("Çocukluk lakabınız nedir?");
+		GuvenlikSorusuLbl.setBackground(new Color(0, 64, 128));
+		GuvenlikSorusuLbl.setFont(new Font("Tahoma", Font.PLAIN, 15));
+		topPanel.add(GuvenlikSorusuLbl);
+		GuvenlikCevapText = new JTextField();
+		topPanel.add(GuvenlikCevapText);
+		
+		cp.add(topPanel);
+		
+		bottomPanel = new JPanel();
+		bottomPanel.setBackground(new Color(255, 255, 255));
+		bottomPanelFlowLayout = new FlowLayout(FlowLayout.CENTER);
+		bottomPanel.setLayout(bottomPanelFlowLayout);
+			        	 		
+		GönderBtn = new JButton("Gönder");
+		GönderBtn.addActionListener(new ActionListener() {
+	         @Override
+	         public void actionPerformed(ActionEvent evt) {
+	        	 BufferedReader br = null;
+	             FileReader fr = null;
+        		 boolean found = false;
+	             try {
+	            	 fr = new FileReader("uye.txt");
+	        		 br = new BufferedReader(fr);
+	        		 String line;
+	        		 String[] strArray;
+	        		 while ((line = br.readLine()) != null) {
+	        				 strArray = line.split(",");
+	        				 if((strArray[3].equals(KullanıcıAdıText.getText().trim())) && (strArray[5].equals(GuvenlikCevapText.getText().trim()))){
+	        					 found = true;
+	        					 JOptionPane.showMessageDialog((Component)evt.getSource(), "Şifreniz: " + strArray[4]);
+	        					 break;
+	        				 }
+	        		 }
+	        		 if(found == false)
+	        			 JOptionPane.showMessageDialog((Component)evt.getSource(), "There is not such a user...");
+	        		 
+	        	} catch (IOException e) {
+	        			// TODO Auto-generated catch block
+	        		 System.out.println("File readin error occurred...");
+	        	}
+	            finally {
+	            	 if(fr != null) {
+	            		 try {
+	            			 fr.close();
+	            		 }
+	            		 catch(IOException exp){
+	            			 System.out.println("Read operation successful however close unsuccessful...");
+	            		 }
+	            	 }
+	             }
+	         }
+	      });
+		bottomPanel.add(GönderBtn);
+		
+		GiriseGeriDönBtn = new JButton("Girişe geri dön");
+		GiriseGeriDönBtn.addActionListener(new ActionListener() {
+			@Override
+	         public void actionPerformed(ActionEvent evt) {
+				//dispose(); 
+              //  lp.setLocationRelativeTo(null);
+        	   // lp.setVisible(true); 
+				ÜyeGirişBölümü bt=new ÜyeGirişBölümü(null);
+				bt.setVisible(true); 
+				dispose(); 
+			}
+		});
+		bottomPanel.add(GiriseGeriDönBtn);
+		cp.add(bottomPanel);
+		
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  // Exit program if close-window button clicked
+	    setTitle("Forgot Password Page"); // "super" JFrame sets title
+	    setSize(446, 340);         // "super" JFrame sets initial size
+	    setLocationRelativeTo(null);
+	    setVisible(true);          // "super" JFrame shows
+	}
+
+}

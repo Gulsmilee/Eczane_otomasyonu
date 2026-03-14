@@ -1,0 +1,211 @@
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+
+
+
+import javax.swing.JLabel;
+import javax.swing.JScrollPane;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.awt.event.ActionEvent;
+import java.awt.Color;
+import javax.swing.SwingConstants;
+import java.awt.Font;
+import javax.swing.JTextField;
+import javax.swing.JPasswordField;
+
+public class ÜyeGirişBölümü extends JFrame {
+
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+	private JTextField KullanıcıText;
+	private JPasswordField SifreField;
+
+	/**
+	uygulamayı başlatma yeri
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {// çalışıp çalışmadığını kontrol eder
+			public void run() {
+				try {
+					ÜyeGirişBölümü frame = new ÜyeGirişBölümü(null);
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 çerçeve yani frame ayarladım
+	 */
+	public ÜyeGirişBölümü(BtnGiris giris) {
+		setAlwaysOnTop(true);
+		setResizable(false);
+		setBackground(new Color(192, 192, 192));
+		setForeground(new Color(0, 64, 128));
+		setTitle("GülSmilee Eczane ");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);//kapatma şekli
+		setBounds(100, 100, 560, 391);
+		contentPane = new JPanel();
+		contentPane.setBackground(new Color(0, 64, 128));
+		contentPane.setBorder(new EmptyBorder(10, 10, 10, 10));
+
+		setContentPane(contentPane);
+		contentPane.setLayout(null);
+		
+		JLabel GirişLbl = new JLabel("      ÜYE GİRİŞ SAYFASINA HOŞGELDİNİZ...  \r\n     ");
+		GirişLbl.setForeground(new Color(0, 0, 0));
+		GirişLbl.setFont(new Font("Trebuchet MS", Font.BOLD, 22));//yazı tipini belirler
+		GirişLbl.setBounds(35, 20, 476, 51);//kordinatlarını belirler
+		contentPane.add(GirişLbl);
+		
+		JPanel kullanıcıPanel = new JPanel();
+		kullanıcıPanel.setBackground(new Color(0, 64, 128));
+		kullanıcıPanel.setToolTipText("");
+		kullanıcıPanel.setBounds(23, 92, 488, 62);
+		contentPane.add(kullanıcıPanel);
+		kullanıcıPanel.setLayout(null);
+		
+		KullanıcıText = new JTextField();// kullanıcı isminin yazıldığı yer textfield yani
+		KullanıcıText.setFont(new Font("Tahoma", Font.BOLD, 13));
+		KullanıcıText.setBounds(216, 24, 244, 25);
+		kullanıcıPanel.add(KullanıcıText);
+		KullanıcıText.setColumns(10);
+		
+		JLabel KullanıcıLbl = new JLabel("       Kullanıcı Adı   :");
+		KullanıcıLbl.setForeground(new Color(255, 255, 255));
+		KullanıcıLbl.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 15));
+		KullanıcıLbl.setBounds(31, 23, 163, 25);
+		kullanıcıPanel.add(KullanıcıLbl);
+		
+		JPanel ŞifrePanel = new JPanel();
+		ŞifrePanel.setBackground(new Color(0, 64, 128));
+		ŞifrePanel.setBounds(23, 183, 488, 62);
+		contentPane.add(ŞifrePanel);
+		ŞifrePanel.setLayout(null);
+		
+		JLabel ŞifreLbl = new JLabel("      Şifre               :");
+		ŞifreLbl.setForeground(new Color(255, 255, 255));
+		ŞifreLbl.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 15));
+		ŞifreLbl.setBounds(35, 22, 156, 25);
+		ŞifrePanel.add(ŞifreLbl);
+		
+		SifreField = new JPasswordField();
+		SifreField.setBounds(216, 24, 244, 25);
+		ŞifrePanel.add(SifreField);
+		
+		JPanel ButtonlarınOlduğuPanel = new JPanel();
+		ButtonlarınOlduğuPanel.setBackground(new Color(0, 64, 128));
+		ButtonlarınOlduğuPanel.setBounds(23, 281, 488, 62);
+		contentPane.add(ButtonlarınOlduğuPanel);
+		ButtonlarınOlduğuPanel.setLayout(null);
+		
+		JButton GirişBtn = new JButton("GİRİŞ");
+		
+			
+			btnListener lis = new btnListener ();
+			GirişBtn.addActionListener(lis);
+			
+			
+		GirişBtn.setForeground(new Color(0, 0, 0));
+		GirişBtn.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		GirişBtn.setBounds(10, 9, 102, 38);
+		ButtonlarınOlduğuPanel.add(GirişBtn);
+		
+		JButton ŞifreBtn = new JButton("ŞİFREMİ UNUTTUM");
+		ŞifreBtn.setFont(new Font("Tahoma", Font.PLAIN, 11));
+		ŞifreBtn.setForeground(new Color(0, 0, 0));
+		ŞifreBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				UyeSifremiUnuttum bt=new UyeSifremiUnuttum(null);
+				bt.setVisible(true); 
+				dispose(); 
+			}
+		});
+		ŞifreBtn.setBounds(122, 10, 134, 38);
+		ButtonlarınOlduğuPanel.add(ŞifreBtn);
+		
+		JButton ÜyeOlmaBtn = new JButton("ÜYE OL");
+		ÜyeOlmaBtn.setForeground(new Color(0, 0, 0));
+		ÜyeOlmaBtn.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		ÜyeOlmaBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				ÜyeOl bt =new ÜyeOl(null);
+				bt.setVisible(true);
+				dispose();
+			}
+		});
+		ÜyeOlmaBtn.setBounds(266, 9, 102, 38);
+		ButtonlarınOlduğuPanel.add(ÜyeOlmaBtn);
+		
+		JButton btnGeriDön = new JButton("Geri Dön");
+		btnGeriDön.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				GirişBölümü bt = new GirişBölümü(null);
+				bt.setVisible(true);
+				dispose();
+						
+			}
+		});
+		btnGeriDön.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		btnGeriDön.setBounds(376, 10, 102, 38);
+		ButtonlarınOlduğuPanel.add(btnGeriDön);
+		
+	
+	}
+	
+	public class btnListener implements ActionListener{
+	
+		public void actionPerformed(ActionEvent e) {
+			FileReader fr = null;
+			BufferedReader br = null;
+			boolean found = false;
+			try {
+				fr = new FileReader("uye.txt");
+				br = new BufferedReader(fr);
+				String line;
+				String[] strArray;
+				while ((line = br.readLine()) != null) {
+					strArray = line.split(",");
+					if ((strArray[1].equals(KullanıcıText.getText().trim()))
+							&& (strArray[2].equals(SifreField.getText().trim()))) {
+						found = true;
+						if(found == true) {
+							setVisible(true);
+							System.out.print("Hi mom!");
+				                //new İlacListelemeBolumu(null, false);
+							    new İlacBakimVekozmetikUrunGirisi(null , false).setVisible(true);
+							dispose();
+							}
+						
+						break;
+					}
+				}
+				if (found == false)
+					System.out.println("Öyle bir kullanıcı yok...");
+			} catch (IOException e1) {
+				// TODO Auto-generated catch block
+				System.out.println("Dosya okuma hatası oluştu...");
+			} finally {
+				if (fr != null) {
+					try {
+						fr.close();
+					} catch (IOException exp) {
+						System.out.println("Read operattion successful however close unsuccessful...");
+					}
+				}
+			}
+
+			
+		//	dispose();
+		}
+	}
+}

@@ -1,0 +1,268 @@
+import java.awt.EventQueue;
+import java.awt.event.ItemEvent;
+import java.awt.event.ItemListener;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.JLabel;
+import java.awt.Color;
+import java.awt.Font;
+import javax.swing.JList;
+import javax.swing.AbstractListModel;
+import javax.swing.JPasswordField;
+import javax.swing.JCheckBox;
+import javax.swing.JTextField;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.awt.event.ActionEvent;
+
+public class ÜyeOl extends JFrame {
+
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+	private JTextField AdText;
+	private JTextField SoyadText;
+	private JTextField KullanıcıText;
+	private JPasswordField ŞifreText;
+	private JTextField CocuklukText;
+
+	/**
+	 uygulamayı başlatma yeri
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					ÜyeOl frame = new ÜyeOl(null);
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	  çerçeve yani frame ayarladım
+	 */
+	public ÜyeOl(BtnGiris giris) {
+		setResizable(false);
+		setTitle("Yeni Üye Ol");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 527, 423);
+		contentPane = new JPanel();
+		contentPane.setBackground(new Color(0, 64, 128));
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+
+		setContentPane(contentPane);
+		contentPane.setLayout(null);
+		
+		JPanel ÜyeOlPanel = new JPanel();
+		ÜyeOlPanel.setBackground(new Color(0, 64, 128));
+		ÜyeOlPanel.setBounds(10, 0, 494, 318);
+		contentPane.add(ÜyeOlPanel);
+		ÜyeOlPanel.setLayout(null);
+		
+		JLabel AdLbl = new JLabel("AD                          : ");
+		AdLbl.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 14));//yazı tipi
+		AdLbl.setForeground(new Color(255, 255, 255));
+		AdLbl.setBounds(35, 10, 157, 29);
+		ÜyeOlPanel.add(AdLbl);
+		
+		AdText = new JTextField();
+		AdText.setBounds(290, 16, 194, 22);
+		ÜyeOlPanel.add(AdText);
+		AdText.setColumns(10);
+		
+		JLabel SoyadLbl = new JLabel("SOYAD                  :");
+		SoyadLbl.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 14));
+		SoyadLbl.setForeground(new Color(255, 255, 255));
+		SoyadLbl.setBounds(35, 55, 149, 29);
+		ÜyeOlPanel.add(SoyadLbl);
+		
+
+		SoyadText = new JTextField();
+		SoyadText.setBounds(290, 61, 194, 22);
+		ÜyeOlPanel.add(SoyadText);
+		SoyadText.setColumns(10);
+		
+		
+		JLabel KullanıcıLbl = new JLabel("KULLANICI ADI :");
+		KullanıcıLbl.setForeground(new Color(255, 255, 255));
+		KullanıcıLbl.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 14));
+		KullanıcıLbl.setBounds(35, 94, 138, 29);
+		ÜyeOlPanel.add(KullanıcıLbl);
+		
+		KullanıcıText = new JTextField();
+		KullanıcıText.setBounds(290, 100, 194, 22);
+		ÜyeOlPanel.add(KullanıcıText);
+		KullanıcıText.setColumns(10);
+		
+		JLabel ŞifreLbl = new JLabel("ŞİFRE                   :");
+		ŞifreLbl.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 14));
+		ŞifreLbl.setForeground(new Color(255, 255, 255));
+		ŞifreLbl.setBounds(35, 133, 149, 29);
+		ÜyeOlPanel.add(ŞifreLbl);
+		
+
+		ŞifreText = new JPasswordField();
+		ŞifreText.setBounds(290, 139, 194, 22);
+		ÜyeOlPanel.add(ŞifreText);
+		
+		JLabel CinsiyetLbl = new JLabel("CİNSİYETİNİZİ İŞARETLEYİNİZ :");
+		CinsiyetLbl.setForeground(new Color(255, 255, 255));
+		CinsiyetLbl.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 15));
+		CinsiyetLbl.setBounds(37, 221, 292, 33);
+		ÜyeOlPanel.add(CinsiyetLbl);
+		
+		JCheckBox KızKutu = new JCheckBox("KIZ");
+		KızKutu.setForeground(new Color(0, 0, 0));
+		KızKutu.setBackground(new Color(0, 79, 157));
+		KızKutu.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 15));
+		KızKutu.setBounds(92, 262, 81, 29);
+		ÜyeOlPanel.add(KızKutu);
+		
+		JCheckBox ErkekKutu = new JCheckBox("ERKEK");
+		ErkekKutu.setBackground(new Color(0, 79, 157));
+		ErkekKutu.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 15));
+		ErkekKutu.setForeground(new Color(0, 0, 0));
+		ErkekKutu.setBounds(210, 262, 81, 29);
+		ÜyeOlPanel.add(ErkekKutu);
+		
+		/**
+		 * ErkekKutu ve KızKutu adlı checkboxların aynı anda işaretlenememesi için bir ItemListener oluşturuldu.
+		 * Örnek olarak baz alınan döküman => https://www.javatpoint.com/java-itemlistener
+		 * */
+		ItemListener exclusiveSelectionListener = new ItemListener() {
+			@Override
+			public void itemStateChanged(ItemEvent e) {
+				JCheckBox selectedCheckbox = (JCheckBox) e.getItem();
+	                
+	            if (selectedCheckbox.isSelected()) {
+	            	if (selectedCheckbox != ErkekKutu) ErkekKutu.setSelected(false);
+	            	if (selectedCheckbox != KızKutu) KızKutu.setSelected(false);
+	            }
+	       }
+	    };
+	 
+	    ErkekKutu.addItemListener(exclusiveSelectionListener);
+	    KızKutu.addItemListener(exclusiveSelectionListener);
+
+		JLabel lblNewLabel = new JLabel("ÇOCUKLUK LAKABINIZ NEDİR?");
+		lblNewLabel.setFont(new Font("Tahoma", Font.BOLD | Font.ITALIC, 15));
+		lblNewLabel.setForeground(new Color(255, 255, 255));
+		lblNewLabel.setBounds(35, 172, 245, 29);
+		ÜyeOlPanel.add(lblNewLabel);
+		
+		CocuklukText = new JTextField();
+		CocuklukText.setBounds(290, 178, 194, 22);
+		ÜyeOlPanel.add(CocuklukText);
+		CocuklukText.setColumns(10);
+		
+		JButton GeriDonBtn = new JButton("GERİ DÖN");
+		GeriDonBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				ÜyeGirişBölümü bt=new ÜyeGirişBölümü(null);
+				bt.setVisible(true); 
+				dispose(); 
+			}
+		});
+		GeriDonBtn.setForeground(new Color(0, 0, 0));
+		GeriDonBtn.setFont(new Font("Tahoma", Font.PLAIN, 15));
+		GeriDonBtn.setBounds(134, 328, 109, 27);
+		contentPane.add(GeriDonBtn);
+		
+		JButton KaydetBtn = new JButton(" KAYDET");
+		KaydetBtn.setForeground(new Color(0, 0, 0));
+		KaydetBtn.setFont(new Font("Tahoma", Font.PLAIN, 15));
+		KaydetBtn.addActionListener(new ActionListener() {
+			
+			
+			public void actionPerformed(ActionEvent e) {
+				 BufferedReader br = null;
+	             FileReader fr = null;
+	             int tempId = 0;
+        		 boolean found = false;
+	             try {
+	            	 fr = new FileReader("uye.txt");
+	        		 br = new BufferedReader(fr);
+	        		 String line;
+	        		 String[] strArray;
+	        		 
+	        		 while((line = br.readLine()) != null) {
+	        				 strArray = line.split(",");
+	        				 tempId = Integer.parseInt(strArray[0]);
+	        				 if((strArray[1].equals(KullanıcıText.getText().trim()))) {
+	        					 found = true;
+	        					 System.out.println("Bu kullanıcı adı zaten mevcut...");
+	        					 break;
+	        				 }
+	        		 }
+	        		 
+	        	} catch (IOException e1) {
+	        			// TODO Auto-generated catch block
+	        		 System.out.println("File readin error occurred...");
+	        	}
+	            finally {
+	            	 if(fr != null) {
+	            		 try {
+	            			 fr.close();
+	            		 }
+	            		 catch(IOException exp){
+	            			 System.out.println("Read operation successful however close unsuccessful...");
+	            		 }
+	            	 }
+	             }
+	        	 
+	        	 if(found == false) {
+	        		 FileWriter fWriter = null;
+		             try {
+		            	 /**
+		            	  * Burda ternary operator (Üçlü koşul operatörü) kullanarak kullanıcının cinsiyeti belirlenmeye çalışılmıştır.
+		            	  * İlk durumda kullanıcının erkek olup olmadığı ErkekKutu adlı checkbox'un "isSelected()" adı verilen fonksiyon ile işaretlenip işarelenmediği kontrol edilir. 
+		            	  * Eğer ki işaretledi ise "Erkek" olarak sınıflandırılır.
+		            	  * İkinci durumda kullanıcının kız olup olmadığı KızKutu adlı checkbox'un "isSelected()" adı verilen fonksiyon ile işaretlenip işaretlenmediği kontrol edilir.
+		            	  * İşaretlendi ise "Kız" olarak sınıflandırılır eğer işaretlenmediyse "Belirtilmedi" olarak sınıflandırılır.
+		            	  * */
+		            	 String cinsiyet = ErkekKutu.isSelected() ? "Erkek" : KızKutu.isSelected() ? "Kız" : "Belirtilmedi";
+		            	 
+		            	 tempId++;
+		            	 String temp = tempId + "," + KullanıcıText.getText().trim() + "," + ŞifreText .getText().trim() + "," + AdText.getText().trim() + "," + SoyadText.getText().trim() + "," + CocuklukText.getText().trim() + "," + cinsiyet + "\r\n";	            	
+		            	 fWriter = new FileWriter("uye.txt", true);
+		            	 fWriter.write(temp);
+		                 System.out.println("Register operation successful...");
+		                 fWriter.close();
+		                 dispose(); 
+		                 
+		                 ÜyeGirişBölümü bt=new ÜyeGirişBölümü(null);
+		                 bt.setVisible(true);
+		                 dispose();
+		             }
+		             catch (IOException exp) {
+		                 System.out.println("Register operation unsuccessful...");
+		             }
+		             finally {
+		            	 if(fWriter != null) {
+		            		 try {
+		            			 fWriter.close();
+		            		 }
+		            		 catch(IOException exp){
+		            			 System.out.println("Close unsuccessful...");
+		            		 }
+		            	 }
+		             }
+	        	 }
+	         }
+				
+				
+			
+		});
+		KaydetBtn.setBounds(305, 328, 109, 27);
+		contentPane.add(KaydetBtn);
+	}
+}

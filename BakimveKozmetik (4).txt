@@ -1,0 +1,61 @@
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import java.awt.Color;
+import javax.swing.JButton;
+import java.awt.Font;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.JLabel;
+
+public class İlacBakimVekozmetikUrunGirisi extends JFrame {
+
+	private static final long serialVersionUID = 1L;
+	private JPanel İlacBakimVeKozmetikcontentPane;
+
+
+	public İlacBakimVekozmetikUrunGirisi(BtnGiris giris, boolean yetki) {
+		setAlwaysOnTop(true);
+		setTitle("Seçim Yeri");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 459, 303);
+		İlacBakimVeKozmetikcontentPane = new JPanel();
+		İlacBakimVeKozmetikcontentPane.setBackground(new Color(0, 64, 128));
+		İlacBakimVeKozmetikcontentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+
+		setContentPane(İlacBakimVeKozmetikcontentPane);
+		İlacBakimVeKozmetikcontentPane.setLayout(null);
+		
+		JButton İlacBtn = new JButton("İlaç Girişi");
+		İlacBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				İlacListelemeBolumu bt= new İlacListelemeBolumu(null, yetki);
+				setVisible(true);
+				dispose();
+			}
+		});
+		İlacBtn.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		İlacBtn.setBounds(125, 72, 159, 57);
+		İlacBakimVeKozmetikcontentPane.add(İlacBtn);
+		
+		JButton BakimveKozmetikBtn = new JButton("Bakım ve Kozmetik");
+		BakimveKozmetikBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				BakimveKozmetikListelemeBolumu bt = new BakimveKozmetikListelemeBolumu(null, yetki);
+				setVisible(true);
+				dispose();
+			}
+		});
+		BakimveKozmetikBtn.setFont(new Font("Tahoma", Font.PLAIN, 15));
+		BakimveKozmetikBtn.setBounds(125, 163, 159, 57);
+		İlacBakimVeKozmetikcontentPane.add(BakimveKozmetikBtn);
+		
+		JLabel lblNewLabel = new JLabel("         İstediğiniz Seçeneği Seçiniz");
+		lblNewLabel.setForeground(new Color(0, 0, 0));
+		lblNewLabel.setFont(new Font("Tahoma", Font.BOLD, 22));
+		lblNewLabel.setBounds(10, 10, 425, 57);
+		İlacBakimVeKozmetikcontentPane.add(lblNewLabel);
+	}
+}

@@ -1,0 +1,87 @@
+import java.awt.GridLayout;
+ import java.awt.event.ActionEvent;
+ import java.awt.event.ActionListener;
+ import java.awt.event.WindowEvent;
+ 
+ import javax.swing.JButton;
+ import javax.swing.JFrame;
+ import javax.swing.JLabel;
+ import javax.swing.JPanel;
+ import javax.swing.JTextField;
+ 
+ public class İlacDuzenlemeFrm extends JFrame implements ActionListener{
+     private İlacListelemeBolumu parent;
+     private İlaclar İlac;
+     private int index;
+     private JTextField txtId, txtİlacİsmi, txtKullanimAmaci,txtStokDurumu;
+     private JButton btnGuncelle, btnSifirla;
+ 
+ 
+     public İlacDuzenlemeFrm(İlacListelemeBolumu parent, İlaclar İlac, int index){
+         super("Edit a Student");
+         this.parent = parent;
+         this.İlac = İlac;
+         this.index = index;
+ 
+         txtId = new JTextField(15);
+         txtId.setEditable(false);
+         txtİlacİsmi = new JTextField(15);
+         txtKullanimAmaci = new JTextField(15);
+         txtStokDurumu= new JTextField(15);
+         btnGuncelle = new JButton("Güncelle");
+         btnSifirla = new JButton("Sifirla");
+ 
+         JPanel content = new JPanel();
+         content.setLayout(new GridLayout(7,2));
+         content.add(new JLabel("ID:"));     content.add(txtId);
+         content.add(new JLabel("İlaç İsmi:"));     content.add(txtİlacİsmi);
+         content.add(new JLabel("Kullanım Amacı:"));     content.add(txtKullanimAmaci);
+         content.add(new JLabel("Stok Durumu;")); content.add(txtStokDurumu);
+         content.add(btnGuncelle); 
+         content.add(btnSifirla);
+ 
+         btnGuncelle.addActionListener(this);
+         btnSifirla.addActionListener(this);
+ 
+         initForm();
+ 
+         this.setContentPane(content);
+         this.pack();
+         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+         setLocationRelativeTo(null);
+         this.setVisible(true);
+     }
+     public İlaclar getİlac() {
+    	 return İlac;
+     }
+     
+     private void initForm(){
+         if(İlac != null){
+             txtId.setText(İlac.getId()+"");
+             txtİlacİsmi.setText(İlac.getİlacİsmi());
+             txtKullanimAmaci.setText(İlac.getKullanimAmaci());
+             txtStokDurumu.setText(İlac.getStokDurumu());
+         }
+     }
+ 
+     @Override
+     public void actionPerformed(ActionEvent e) {
+         // TODO Auto-generated method stub
+         JButton btnClicked = (JButton)e.getSource();
+         if(btnClicked.equals(btnSifirla)){
+             initForm();
+             return;
+         }
+         if(btnClicked.equals(btnGuncelle)){
+             btnUpdateClick();
+         }
+     }
+ 
+     private void btnUpdateClick(){
+         İlac.setİlacİsmi(txtİlacİsmi.getText());
+         İlac.setKullanimAmaci(txtKullanimAmaci.getText());
+         İlac.setStokDurumu(txtStokDurumu.getText());
+         parent.refreshResultAfterUpdate(index, İlac);
+         this.dispatchEvent(new WindowEvent(this, WindowEvent.WINDOW_CLOSING));
+     }
+ } 

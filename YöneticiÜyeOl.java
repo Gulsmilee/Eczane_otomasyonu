@@ -1,0 +1,13 @@
+1,1,1,1,1,11
+2,ef,12,efe,aydın,ENBUYUKRESUL401
+3,efop,ef,ef,ef,11
+4,efee,ef,ef,ef,e4
+5,11,1,1,1,111
+6,,,,,ENBUYUKRESUL401
+7,21,12,12,121,ENBUYUKRESUL401
+8,GülSmile,12,GülBahar,Doğan,ENBUYUKRESUL401
+9,eda,eda,eda,eda,ENBUYUKRESUL401
+10,qwe,qwe,qwe,qwe,fb,401
+11,efe,efe,efe,efe,fb,401
+12,s,s,s,s,fb,401
+13,e,e,e,e,fb,401

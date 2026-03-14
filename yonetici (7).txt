@@ -1,0 +1,51 @@
+
+public class İlaclar extends Abstract{
+	
+	private int id;
+	private String İlacİsmi;
+	private String KullanimAmaci;
+	private String StokDurumu;
+	
+	public İlaclar() {
+		
+	}
+
+
+	public İlaclar(int id, String İlacİsmi, String KullanimAmaci,String StokDurumu) {
+		this.id = id;
+		this.İlacİsmi = İlacİsmi;
+		this.KullanimAmaci = KullanimAmaci;
+		this.StokDurumu=StokDurumu;
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public String getİlacİsmi() {
+		return İlacİsmi;
+	}
+
+	public void setİlacİsmi(String İlacİsmi) {
+		this.İlacİsmi = İlacİsmi;
+	}
+
+	public String getKullanimAmaci() {
+		return KullanimAmaci;
+	}
+
+	public void setKullanimAmaci(String KullanimAmaci) {
+		this.KullanimAmaci = KullanimAmaci;
+	}
+	public String getStokDurumu() {
+		return StokDurumu;
+}
+	public void setStokDurumu(String StokDurumu) {
+		this.StokDurumu=StokDurumu;
+	}
+
+}
